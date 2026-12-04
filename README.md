@@ -33,9 +33,10 @@ there's no CORS.
 
 ## PrimeNG license
 
-PrimeNG 22 needs a license key. Without one the app works, but a red "Invalid PrimeUI License" badge shows in
-the corner. Individuals and small teams can get a free Community key at https://primeui.dev/licenses.
-Put it in `primeLicense` in `src/environments/environment.ts` and `environment.development.ts`.
+PrimeNG 22 needs a license key. It lives in `src/environments/prime-license.ts`, which is **git-ignored**, so
+the key never goes into the repo. `npm install` creates that file with an empty key if it's missing
+(`scripts/ensure-prime-license.mjs`). With an empty key the app works, but a red "Invalid PrimeUI License"
+badge shows in the corner. Paste your key between the quotes in that file.
 
 ## Folders
 

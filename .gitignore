@@ -42,3 +42,6 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
+
+# PrimeNG license key (created by scripts/ensure-prime-license.mjs, never committed)
+/src/environments/prime-license.ts
