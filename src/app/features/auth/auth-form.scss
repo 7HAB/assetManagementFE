@@ -1,0 +1,59 @@
+// Shared by login, forgot and reset: same spacing and typography for every signed-out form.
+
+.title {
+  margin: 0 0 0.375rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--p-surface-900);
+}
+
+.subtitle {
+  margin: 0 0 1.75rem;
+  color: var(--p-surface-500);
+  font-size: 0.9375rem;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+
+  label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--p-surface-700);
+  }
+}
+
+.row {
+  display: flex;
+  justify-content: flex-end;
+  margin-block-start: -0.5rem;
+}
+
+.link {
+  color: var(--p-primary-600);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-decoration: none;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.back {
+  margin-block-start: 1.5rem;
+  text-align: center;
+}
+
+.banner {
+  margin-block-end: 1.25rem;
+}

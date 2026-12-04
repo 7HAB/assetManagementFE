@@ -1,0 +1,48 @@
+<h1 class="title">{{ 'auth.login.title' | transloco }}</h1>
+<p class="subtitle">{{ 'auth.login.subtitle' | transloco }}</p>
+
+@if (bannerKey(); as key) {
+  <div class="banner" role="alert">
+    <p-message severity="error">{{ key | transloco }}</p-message>
+  </div>
+}
+
+<form class="form" [formGroup]="form" (ngSubmit)="submit()" novalidate>
+  <div class="field">
+    <label for="usernameOrEmail">{{ 'auth.login.usernameOrEmail' | transloco }}</label>
+    <input
+      pInputText
+      id="usernameOrEmail"
+      formControlName="usernameOrEmail"
+      autocomplete="username"
+      [attr.aria-describedby]="'usernameOrEmail-error'"
+      fluid
+    />
+    <app-field-error id="usernameOrEmail-error" [control]="form.controls.usernameOrEmail" />
+  </div>
+
+  <div class="field">
+    <label for="password">{{ 'auth.login.password' | transloco }}</label>
+    <p-password
+      inputId="password"
+      formControlName="password"
+      [feedback]="false"
+      [toggleMask]="true"
+      autocomplete="current-password"
+      fluid
+    />
+    <app-field-error [control]="form.controls.password" />
+  </div>
+
+  <div class="row">
+    <a class="link" routerLink="/forgot-password">{{ 'auth.login.forgot' | transloco }}</a>
+  </div>
+
+  <p-button
+    type="submit"
+    [label]="'auth.login.submit' | transloco"
+    icon="pi pi-sign-in"
+    [loading]="submitting()"
+    fluid
+  />
+</form>

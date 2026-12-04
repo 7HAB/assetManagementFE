@@ -1,0 +1,72 @@
+<a class="skip-link" href="#main">{{ 'shell.skipToContent' | transloco }}</a>
+
+<header class="topbar">
+  <div class="topbar__inner">
+    <a class="brand" routerLink="/" [attr.aria-label]="'app.name' | transloco">
+      <span class="brand__mark" aria-hidden="true"><i class="pi pi-box"></i></span>
+      <span class="brand__name">{{ 'app.name' | transloco }}</span>
+    </a>
+
+    <nav class="nav" [attr.aria-label]="'shell.mainNavigation' | transloco">
+      <a
+        class="nav__link"
+        routerLink="/"
+        routerLinkActive="nav__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+      >
+        <i class="pi pi-home" aria-hidden="true"></i>{{ 'nav.dashboard' | transloco }}
+      </a>
+      <a
+        *appHasRole="'Admin'"
+        class="nav__link"
+        routerLink="/admin/users"
+        routerLinkActive="nav__link--active"
+      >
+        <i class="pi pi-users" aria-hidden="true"></i>{{ 'nav.users' | transloco }}
+      </a>
+    </nav>
+
+    <div class="topbar__actions">
+      <p-button
+        [label]="'shell.switchLanguage' | transloco"
+        icon="pi pi-globe"
+        severity="secondary"
+        [text]="true"
+        size="small"
+        (onClick)="language.toggle()"
+      />
+
+      @if (auth.user(); as user) {
+        <button
+          type="button"
+          class="user"
+          (click)="menu.toggle($event)"
+          [attr.aria-label]="'shell.userMenu' | transloco"
+          aria-haspopup="menu"
+        >
+          <p-avatar [label]="initials()" shape="circle" styleClass="user__avatar" />
+          <span class="user__text">
+            <span class="user__name">{{ user.username }}</span>
+            <p-tag
+              [value]="'roles.' + user.role | transloco"
+              [severity]="user.role === 'Admin' ? 'info' : 'secondary'"
+              styleClass="user__role"
+            />
+          </span>
+          <i class="pi pi-angle-down" aria-hidden="true"></i>
+        </button>
+        <p-menu #menu [model]="userMenu()" [popup]="true" appendTo="body" />
+      }
+    </div>
+  </div>
+
+  <div class="topbar__progress">
+    @if (loading.isLoading()) {
+      <p-progressbar mode="indeterminate" [style]="{ height: '3px', borderRadius: 0 }" />
+    }
+  </div>
+</header>
+
+<main id="main" class="content" tabindex="-1">
+  <router-outlet />
+</main>

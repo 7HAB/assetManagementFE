@@ -1,0 +1,96 @@
+{
+  "app": {
+    "name": "Asset Management"
+  },
+  "nav": {
+    "dashboard": "Dashboard",
+    "users": "Users"
+  },
+  "roles": {
+    "Admin": "Admin",
+    "User": "User"
+  },
+  "shell": {
+    "skipToContent": "Skip to content",
+    "mainNavigation": "Main navigation",
+    "switchLanguage": "العربية",
+    "userMenu": "Account menu",
+    "signOut": "Sign out"
+  },
+  "auth": {
+    "footer": "© Asset Management. Internal use only.",
+    "backToLogin": "Back to sign in",
+    "login": {
+      "title": "Welcome back",
+      "subtitle": "Sign in to manage your assets.",
+      "usernameOrEmail": "Username or email",
+      "password": "Password",
+      "forgot": "Forgot password?",
+      "submit": "Sign in",
+      "invalid": "Wrong username/email or password."
+    },
+    "forgot": {
+      "title": "Forgot your password?",
+      "subtitle": "Enter your email and we'll send you a link to reset it.",
+      "email": "Email",
+      "submit": "Send reset link",
+      "sent": "If that email belongs to an account, a reset link is on its way. Check your inbox."
+    },
+    "reset": {
+      "title": "Choose a new password",
+      "subtitle": "At least 8 characters, with an uppercase letter, a lowercase letter and a digit.",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm new password",
+      "submit": "Save password",
+      "done": "Password changed. Sign in with your new password.",
+      "noToken": "This page needs the link from the reset email. Open the link from your email again.",
+      "requestNew": "Request a new link",
+      "passwordHint": "Pick a strong password",
+      "weak": "Weak",
+      "medium": "Medium",
+      "strong": "Strong",
+      "badToken": "This reset link is invalid or has expired."
+    }
+  },
+  "home": {
+    "welcome": "Hello, {{name}}",
+    "subtitle": "Here's what's happening with your assets.",
+    "emptyTitle": "Nothing to show yet",
+    "emptyText": "Assets, requests and reports will appear here once they're added."
+  },
+  "users": {
+    "title": "Users",
+    "subtitle": "Who can sign in, and what they can do.",
+    "emptyTitle": "Coming soon",
+    "emptyText": "Listing, adding and editing users is the next step."
+  },
+  "validation": {
+    "required": "This field is required.",
+    "email": "Enter a valid email address.",
+    "minlength": "At least {{requiredLength}} characters.",
+    "maxlength": "At most {{requiredLength}} characters.",
+    "pattern": "Use an uppercase letter, a lowercase letter and a digit.",
+    "mismatch": "The passwords don't match."
+  },
+  "errors": {
+    "network": "Can't reach the server. Check your connection and try again.",
+    "unexpected": "Something went wrong on our side.",
+    "reference": "Reference: {{id}}",
+    "tooManyRequests": "Too many attempts. Wait a minute and try again.",
+    "goHome": "Go to dashboard",
+    "notFound": {
+      "title": "Page not found",
+      "text": "The page you're looking for doesn't exist or was moved."
+    },
+    "notPermitted": {
+      "title": "You don't have access",
+      "text": "Your account isn't allowed to open this page. Ask an admin if you think that's a mistake."
+    }
+  },
+  "unsaved": {
+    "title": "Leave this page?",
+    "message": "You have changes that aren't saved. If you leave, they'll be lost.",
+    "leave": "Leave",
+    "stay": "Stay"
+  }
+}
