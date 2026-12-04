@@ -1,0 +1,75 @@
+// Global styles: only what's truly app-wide. Each component styles itself (its own .scss).
+//
+// Order matters: PrimeNG puts its CSS in the "primeng" cascade layer (cssLayer in app.config.ts).
+// Anything here that is NOT in a layer always wins over layered CSS, so we can tweak PrimeNG
+// without !important.
+
+// Fonts (Inter + IBM Plex Sans Arabic) and PrimeIcons are listed under "styles" in angular.json:
+// they're bundled from npm (@fontsource), not loaded from Google, so the app works on an intranet
+// and no third party sees our users' IPs.
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+}
+
+:root {
+  // Inter for Latin; the browser falls back to Plex Arabic for Arabic letters, so mixed text looks right.
+  --app-font:
+    'Inter Variable', 'IBM Plex Sans Arabic', system-ui, -apple-system, 'Segoe UI', sans-serif;
+}
+
+// In Arabic, Plex Arabic goes first so numbers and punctuation match the Arabic text.
+html[lang='ar'] {
+  --app-font: 'IBM Plex Sans Arabic', 'Inter Variable', system-ui, 'Segoe UI', sans-serif;
+}
+
+html {
+  font-size: 15px; // PrimeNG sizes are in rem: this one number scales the whole UI
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  min-block-size: 100dvh;
+  font-family: var(--app-font);
+  color: var(--p-text-color);
+  background: var(--p-surface-50);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+// PrimeNG inputs/buttons use their own font setting: make them follow ours.
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+// Arrows that point "back"/"forward" must flip in Arabic. Add class="rtl-flip" to the icon.
+[dir='rtl'] .rtl-flip {
+  transform: scaleX(-1);
+}
+
+// A visible focus ring for keyboard users only (not on mouse click).
+:focus-visible {
+  outline: 2px solid var(--p-primary-color);
+  outline-offset: 2px;
+}
+
+// People who asked their OS for less motion get (almost) none.
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
